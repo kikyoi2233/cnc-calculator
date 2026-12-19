@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='white' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E%3C/svg%3E" />
-<meta name="description" content="个人开发的通用 CNC / 激光参数计算参考工具：旋转轴 $103、LightBurn mm per Rotation、直线轴校准与旋转实测修正。与任何设备制造商无隶属、授权或背书关系。" />
+<meta name="description" content="个人开发的通用 CNC / 激光参数计算参考工具：旋转轴 $103、LightBurn mm per Rotation、直线轴校准、旋转实测修正与 CH340 一键检查。与任何设备制造商无隶属、授权或背书关系。" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="CNC 参数计算工具" />
-<meta property="og:description" content="通用参数理论计算参考：$103 / mm per Rotation / 直线轴校准 / 实测修正。不代表任何品牌官方参数，使用前请核对设备说明书并空跑验证。" />
+<meta property="og:description" content="通用参数理论计算参考：$103 / mm per Rotation / 直线轴校准 / 实测修正 / CH340 检查。不代表任何品牌官方参数，使用前请核对设备说明书并空跑验证。" />
 <meta name="twitter:card" content="summary" />
 <title>CNC 参数计算工具</title>
 <style>
@@ -473,13 +473,26 @@
   }
   .footer-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
   .footer-meta .ver{font-size:12.5px;color:var(--muted)}
+  /* ---------- CH340 check ---------- */
+  .ch-card{margin-top:20px}
+  .ch-actions{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 4px}
+  .ch-actions .copy-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+  .ch-verdicts{display:grid;gap:10px;margin:0 0 4px}
+  .ch-verdict{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+  .ch-verdict b{color:var(--ink)}
+  .ch-pill{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--accent-soft);color:var(--accent);margin-top:2px;white-space:nowrap}
+  .ch-pill.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+  .ch-file-row{display:flex;gap:8px;flex-wrap:wrap}
+  .ch-file-btn{min-height:44px;padding:9px 16px;font-size:13.5px}
+  @media (max-width:560px){.ch-verdict{flex-direction:column;gap:6px}.ch-actions .copy-btn{flex:1 1 100%}}
   @media (max-width:640px){
     header{margin-bottom:16px}
     h1{font-size:30px;margin:10px 0 8px}
     .lede{font-size:15px;line-height:1.55}
     .sim-stage{min-height:340px}
-    .topnav a{font-size:12.5px;padding:8px 5px}
-    .topnav .nav-reset{font-size:12.5px;padding:8px 6px}
+    .topnav{flex-wrap:wrap;overflow-x:visible}
+    .topnav a{font-size:12px;padding:8px 3px}
+    .topnav .nav-reset{font-size:12px;padding:8px 4px}
   }
 </style>
 </head>
@@ -514,6 +527,7 @@
     <a href="#mod2">LightBurn</a>
     <a href="#mod3" data-i18n="navLinear">直线轴</a>
     <a href="#mod4" data-i18n="navMeasure">实测</a>
+    <a href="#ch340">CH340</a>
     <button type="button" class="nav-reset" id="reset-all" data-i18n="resetAll">重置</button>
   </nav>
 
@@ -843,6 +857,43 @@ $102=80.000  <span class="dim">← Z 轴</span></pre>
     </section>
   </div>
 
+  <section class="card ch-card" id="ch340" data-i18n-aria="chAria" aria-label="CH340 一键检查">
+    <div class="card-head"><span class="num">05</span><h2 data-i18n="chTitle">CH340 一键检查</h2><span class="num">Windows</span></div>
+    <p class="sub" data-i18n-html="chSub">机器连不上电脑时先查这里：Windows 能不能识别机器的 <b>CH340</b> 芯片、驱动装没装、在 LightBurn / LaserGRBL 里该选哪个 <b>COM 口</b>。只读检查，不改系统、不改机器参数。</p>
+    <p class="steps-title" data-i18n="chStepsTitle">照着做（3 步）</p>
+    <ol class="steps">
+      <li><span data-i18n-html="chStep1"></span></li>
+      <li><span data-i18n-html="chStep2"></span></li>
+      <li><span data-i18n-html="chStep3"></span></li>
+    </ol>
+    <div class="ch-actions">
+      <button class="copy-btn" id="ch-download-zip" type="button" data-i18n="chZipBtn">下载检查包（zip）</button>
+      <a class="copy-btn ghost" href="https://www.wch.cn/downloads/CH341SER_EXE.html" target="_blank" rel="noopener noreferrer" data-i18n="chDriverBtn">官方驱动下载（沁恒 WCH）</a>
+    </div>
+    <p class="note" data-i18n-html="chDriverNote"></p>
+    <p class="steps-title" style="margin-top:22px" data-i18n="chVerdictTitle">结论对照（看窗口最后的「结论」）</p>
+    <div class="ch-verdicts">
+      <div class="ch-verdict"><span class="ch-pill" data-i18n="chPillOk">驱动正常</span><span data-i18n-html="chVerdictOk"></span></div>
+      <div class="ch-verdict"><span class="ch-pill warn" data-i18n="chPillNoDriver">没装驱动</span><span data-i18n-html="chVerdictNoDriver"></span></div>
+      <div class="ch-verdict"><span class="ch-pill warn" data-i18n="chPillAbnormal">端口异常</span><span data-i18n-html="chVerdictAbnormal"></span></div>
+      <div class="ch-verdict"><span class="ch-pill warn" data-i18n="chPillNotFound">没查到机器</span><span data-i18n-html="chVerdictNotFound"></span></div>
+    </div>
+    <details class="lookup">
+      <summary data-i18n="chFilesTitle">单独下载每个文件</summary>
+      <div class="lookup-body">
+        <p data-i18n="chFilesBody">zip 打不开或只缺一个文件时用这里。bat 和 ps1 必须放在同一个文件夹里，只双击 bat。</p>
+        <div class="ch-file-row">
+          <button class="sim-btn ch-file-btn" type="button" data-ch-file="0">CH340_check.bat</button>
+          <button class="sim-btn ch-file-btn" type="button" data-ch-file="1">check_ch340.ps1</button>
+          <button class="sim-btn ch-file-btn" type="button" data-ch-file="2">说明书_中文.txt</button>
+          <button class="sim-btn ch-file-btn" type="button" data-ch-file="3">Manual_English.txt</button>
+          <button class="sim-btn ch-file-btn" type="button" data-ch-file="4">Download_CH340_Driver.url</button>
+        </div>
+      </div>
+    </details>
+    <div class="warn" data-i18n-html="chWarn"></div>
+  </section>
+
   <footer>
     <div class="box">
       <b data-i18n="footerTitle">使用提醒</b>
@@ -852,7 +903,7 @@ $102=80.000  <span class="dim">← Z 轴</span></pre>
         <li data-i18n="footer3">页面中的示例数值仅用于演示公式，不代表任何品牌设备的官方参数；请以你设备的电机、驱动器与减速机构实际规格为准。</li>
       </ul>
       <div class="footer-meta">
-        <span class="ver" data-i18n="footerVersion">版本 v1.5 · 输入会自动保存在本机，点顶部「重置」恢复示例值</span>
+        <span class="ver" data-i18n="footerVersion">版本 v1.6 · 输入会自动保存在本机，点顶部「重置」恢复示例值</span>
         <button class="copy-btn ghost" id="feedback-copy" type="button" data-i18n="feedbackBtn">复制反馈信息</button>
       </div>
     </div>
@@ -5750,9 +5801,27 @@ three/build/three.module.js:
       m4Bring:"带入模块 01 / 02 当前结果", m4BringDone:"已带入当前 $103 与 mm per Rotation",
       m4BringFail:"模块 01 / 02 还没有有效结果，先把那边填好",
       bigCorrectionWarn:"<b>修正幅度超过 ±10%（{pct}%）：</b>先别直接写入。检查模式是否选错（卡盘 / 滚筒）、单位是否混了（mm / inch）、直径或距离量得对不对，确认无误再用。",
-      footerVersion:"版本 v1.5 · 输入会自动保存在本机，点顶部「重置」恢复示例值",
+      footerVersion:"版本 v1.6 · 输入会自动保存在本机，点顶部「重置」恢复示例值",
       feedbackBtn:"复制反馈信息",
-      feedbackText:"CNC 参数计算工具 v1.5 反馈\n机型类别：{model} · 模式：{mode}\n直径：{dia} mm · $103：{s103} · mm per Rotation：{mmrot}\n问题描述：（请补充）",
+      feedbackText:"CNC 参数计算工具 v1.6 反馈\n机型类别：{model} · 模式：{mode}\n直径：{dia} mm · $103：{s103} · mm per Rotation：{mmrot}\n问题描述：（请补充）",
+      chAria:"CH340 一键检查", chTitle:"CH340 一键检查",
+      chSub:"机器连不上电脑时先查这里：Windows 能不能识别机器的 <b>CH340</b> 芯片、驱动装没装、在 LightBurn / LaserGRBL 里该选哪个 <b>COM 口</b>。只读检查，不改系统、不改机器参数。",
+      chStepsTitle:"照着做（3 步）",
+      chStep1:"机器<b>通电</b>，USB 线插好（要用<b>数据线</b>，纯充电线查不到）。",
+      chStep2:"点下方<b>下载检查包</b>，解压到任意位置（例如桌面）。",
+      chStep3:"双击 <code>CH340_check.bat</code>（只点这个，别单独打开 ps1），看窗口最后的<b>「结论」</b>。同目录会生成 <code>CH340_report.txt</code>，需要别人帮你排查时把这个文件发给对方。",
+      chZipBtn:"下载检查包（zip）", chDriverBtn:"官方驱动下载（沁恒 WCH）",
+      chDriverNote:"<b>装驱动的顺序别反：</b>先拔掉机器 USB → 下载并运行官方 <b>CH341SER.EXE</b> → 点「安装」→ 插回机器 → 再双击 bat 检查一次。",
+      chVerdictTitle:"结论对照（看窗口最后的「结论」）",
+      chPillOk:"驱动正常", chPillNoDriver:"没装驱动", chPillAbnormal:"端口异常", chPillNotFound:"没查到机器",
+      chVerdictOk:"显示 <b>USB-SERIAL CH340 (COMx)</b>：驱动没问题，在软件里选这个 <b>COM 口</b> 就行。还连不上，再查软件里的波特率和机器状态。",
+      chVerdictNoDriver:"<b>芯片已识别但驱动没装</b>：按上方官方链接装驱动（先拔 USB 再装），装完重新检查。",
+      chVerdictAbnormal:"<b>查到端口但状态异常，或芯片驱动都在却没出端口</b>：驱动可能损坏，拔掉 USB 重装驱动；还不行换一个 USB 口和一根数据线再试。",
+      chVerdictNotFound:"<b>没查到机器</b>：先查机器电源和 USB 数据线（不能是纯充电线），换一个 USB 口再试。",
+      chFilesTitle:"单独下载每个文件",
+      chFilesBody:"zip 打不开或只缺一个文件时用这里。bat 和 ps1 必须放在同一个文件夹里，只双击 bat。",
+      chWarn:"<b>说明：</b>仅适用于 <b>Windows</b>（Mac / 手机用不了）。检查只读取串口、芯片和驱动信息，不修改任何设置。若 Windows 提示文件来自网络被阻止：右键文件 → 属性 → 勾选「解除锁定」→ 确定，再双击。驱动请只从上方沁恒官方页面下载。",
+      chDownloaded:"已下载：{name}",
       fRollerDia:"滚筒直径",
     },
     en: {
@@ -5942,9 +6011,27 @@ three/build/three.module.js:
       m4Bring:"Bring in Module 01 / 02 results", m4BringDone:"Current $103 and mm per Rotation brought in",
       m4BringFail:"Modules 01 / 02 have no valid result yet — fill those in first",
       bigCorrectionWarn:"<b>Correction over ±10% ({pct}%):</b> do not write it yet. Check the mode (chuck / roller), units (mm / inch) and your diameter or distance measurement first.",
-      footerVersion:"Version v1.5 · inputs auto-save on this device; Reset (top) restores examples",
+      footerVersion:"Version v1.6 · inputs auto-save on this device; Reset (top) restores examples",
       feedbackBtn:"Copy feedback info",
-      feedbackText:"CNC Parameter Calculator v1.5 feedback\nMachine class: {model} · Mode: {mode}\nDiameter: {dia} mm · $103: {s103} · mm per Rotation: {mmrot}\nIssue: (please describe)",
+      feedbackText:"CNC Parameter Calculator v1.6 feedback\nMachine class: {model} · Mode: {mode}\nDiameter: {dia} mm · $103: {s103} · mm per Rotation: {mmrot}\nIssue: (please describe)",
+      chAria:"CH340 one-click check", chTitle:"CH340 One-Click Check",
+      chSub:"Machine won't connect? Start here: can Windows see the machine's <b>CH340</b> chip, is the driver installed, and which <b>COM port</b> should you pick in LightBurn / LaserGRBL? Read-only — it changes nothing on your system or machine.",
+      chStepsTitle:"How to run it (3 steps)",
+      chStep1:"Power the machine <b>ON</b> and plug in the USB cable (a <b>data cable</b> — a charge-only cable will not be detected).",
+      chStep2:"Download the check package below and unzip it anywhere (e.g. your Desktop).",
+      chStep3:"Double-click <code>CH340_check.bat</code> (only this one — do not open the ps1 separately) and read the <b>Result</b> at the end. A <code>CH340_report.txt</code> is saved in the same folder; send it to whoever is helping you troubleshoot.",
+      chZipBtn:"Download check package (zip)", chDriverBtn:"Official driver download (WCH)",
+      chDriverNote:"<b>Install order matters:</b> unplug the machine USB first → download and run the official <b>CH341SER.EXE</b> → click Install → plug the machine back in → run the check again.",
+      chVerdictTitle:"Reading the result (see \"Result\" at the end)",
+      chPillOk:"Driver OK", chPillNoDriver:"No driver", chPillAbnormal:"Port problem", chPillNotFound:"Not detected",
+      chVerdictOk:"Shows <b>USB-SERIAL CH340 (COMx)</b>: the driver is working — select this <b>COM port</b> in your software. Still no connection? Check the baud rate and machine state in the software.",
+      chVerdictNoDriver:"<b>Chip detected but driver not installed</b>: install the driver from the official link above (unplug USB first), then run the check again.",
+      chVerdictAbnormal:"<b>Port found but status is not OK, or chip and driver are present with no COM port</b>: the driver may be damaged — unplug USB and reinstall it; if that fails, try another USB port and data cable.",
+      chVerdictNotFound:"<b>Machine not detected</b>: check machine power and the USB data cable first (not a charge-only cable), then try another USB port.",
+      chFilesTitle:"Download files individually",
+      chFilesBody:"Use these if the zip will not open or you only need one file. The bat and ps1 must sit in the same folder; double-click only the bat.",
+      chWarn:"<b>Notes:</b> <b>Windows only</b> (not for Mac or phones). The check only reads serial-port, chip and driver information and changes no settings. If Windows blocks the downloaded file: right-click it → Properties → tick \"Unblock\" → OK, then double-click. Download the driver only from the official WCH page above.",
+      chDownloaded:"Downloaded: {name}",
       fRollerDia:"Roller diameter",
     }
   };
@@ -8596,6 +8683,104 @@ three/build/three.module.js:
     });
     el.addEventListener("change", function(e){
       if (e.isTrusted) saveInputs();
+    });
+  });
+
+
+  /* ---------- CH340 check package download (generated in-page) ---------- */
+  var CH_FILES = [
+    { name:"CH340_check.bat", bom:false, text:"@echo off\ntitle CH340 Check\ncd /d \"%~dp0\"\npowershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0check_ch340.ps1\"\necho.\npause\n" },
+    { name:"check_ch340.ps1", bom:true, text:"$ErrorActionPreference = \"Continue\"\n$report = Join-Path $PSScriptRoot \"CH340_report.txt\"\ntry { Start-Transcript -Path $report -Force | Out-Null } catch {}\n\nWrite-Host \"\"\nWrite-Host \"=== CH340 驱动与端口检查 ===\" -ForegroundColor Cyan\nWrite-Host \"运行前请确认：机器已通电，USB 线已插好。\"\nWrite-Host \"\"\n\nWrite-Host \"[1] 当前串口设备\" -ForegroundColor Cyan\n$ports = @(Get-PnpDevice -Class Ports -ErrorAction SilentlyContinue)\nif ($ports.Count -eq 0) {\n    Write-Host \"  没有查到任何串口设备。\" -ForegroundColor Yellow\n} else {\n    $ports | Format-Table Status, FriendlyName -AutoSize | Out-String | Write-Host\n}\n\nWrite-Host \"[2] CH340 芯片识别 (VID_1A86)\" -ForegroundColor Cyan\n$wch = @(Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -match \"VID_1A86\" })\nif ($wch.Count -eq 0) {\n    Write-Host \"  没查到 CH340 芯片，请查机器电源和 USB 数据线（不能是纯充电线）。\" -ForegroundColor Yellow\n} else {\n    $wch | Format-Table Status, Class, FriendlyName -AutoSize | Out-String | Write-Host\n}\n\nWrite-Host \"[3] 系统里的 CH340 驱动包\" -ForegroundColor Cyan\n$drv = pnputil /enum-drivers 2>$null\n$hits = @($drv | Select-String -Pattern \"ch341ser|wch\\.cn\")\nif ($hits.Count -gt 0) {\n    Write-Host \"  已安装驱动包：\" -ForegroundColor Green\n    $hits | ForEach-Object { Write-Host (\"  \" + $_.Line.Trim()) }\n} else {\n    Write-Host \"  没有查到 CH340 驱动包，需要安装驱动。\" -ForegroundColor Yellow\n}\n\n$ch = @($ports | Where-Object { $_.FriendlyName -match \"CH34[01]|USB-SERIAL\" })\n$ok = @($ch | Where-Object { $_.Status -eq \"OK\" })\n\nWrite-Host \"\"\nWrite-Host \"=== 结论 ===\" -ForegroundColor Cyan\nif ($ok.Count -gt 0) {\n    foreach ($d in $ok) {\n        Write-Host (\"  驱动正常，端口是 \" + $d.FriendlyName + \"，在 LightBurn / LaserGRBL 里选这个 COM 口。\") -ForegroundColor Green\n    }\n} elseif ($ch.Count -gt 0) {\n    Write-Host \"  查到 CH340 端口但状态异常，驱动可能损坏，请重装驱动。\" -ForegroundColor Yellow\n} elseif ($wch.Count -gt 0 -and $hits.Count -eq 0) {\n    Write-Host \"  芯片已识别但驱动没装，请按下面链接装驱动后重新检查。\" -ForegroundColor Yellow\n} elseif ($wch.Count -gt 0) {\n    Write-Host \"  芯片和驱动都在但端口没出来，换 USB 口和数据线再试。\" -ForegroundColor Yellow\n} else {\n    Write-Host \"  没查到机器，先查电源和 USB 数据线。\" -ForegroundColor Yellow\n}\nWrite-Host \"\"\nWrite-Host \"CH340 驱动下载（沁恒官方）：https://www.wch.cn/downloads/CH341SER_EXE.html\"\nWrite-Host \"下载 CH341SER.EXE，拔掉机器 USB，运行并点击安装，再插回机器。\"\nWrite-Host (\"报告已保存到：\" + $report)\nWrite-Host \"需要别人帮你排查时，把 CH340_report.txt 发给对方。\"\n\nWrite-Host \"\"\nWrite-Host \"------------------------------------------------------------\"\nWrite-Host \"\"\nWrite-Host \"=== CH340 Driver and Port Check ===\" -ForegroundColor Cyan\nWrite-Host \"Before running: machine powered ON, USB cable plugged in.\"\nWrite-Host \"\"\nWrite-Host \"=== Result ===\" -ForegroundColor Cyan\nif ($ok.Count -gt 0) {\n    foreach ($d in $ok) {\n        Write-Host (\"  OK: driver working, port is \" + $d.FriendlyName + \" - select this COM port in LightBurn / LaserGRBL.\") -ForegroundColor Green\n    }\n} elseif ($ch.Count -gt 0) {\n    Write-Host \"  CH340 port found but status is not OK; driver may be damaged, please reinstall.\" -ForegroundColor Yellow\n} elseif ($wch.Count -gt 0 -and $hits.Count -eq 0) {\n    Write-Host \"  Chip detected but driver not installed. Install the driver below, then run this check again.\" -ForegroundColor Yellow\n} elseif ($wch.Count -gt 0) {\n    Write-Host \"  Chip and driver present but no COM port. Try another USB port and data cable.\" -ForegroundColor Yellow\n} else {\n    Write-Host \"  Machine not detected. Check power and USB data cable first.\" -ForegroundColor Yellow\n}\nWrite-Host \"\"\nWrite-Host \"CH340 driver download (official WCH): https://www.wch.cn/downloads/CH341SER_EXE.html\"\nWrite-Host \"Download CH341SER.EXE, unplug the machine, run it and click Install, then plug back in.\"\nWrite-Host (\"Report saved to: \" + $report)\nWrite-Host \"Send CH340_report.txt to whoever is helping you troubleshoot.\"\ntry { Stop-Transcript | Out-Null } catch {}\n" },
+    { name:"说明书_中文.txt", bom:true, text:"CH340 驱动与端口检查 — 使用说明书\n通用版 · Windows\n==================================\n\n用途\n----\n检查 Windows 能否识别机器的 CH340 芯片、驱动是否安装、\n以及应在 LightBurn / LaserGRBL 里选哪个 COM 口。\n只读检查，不会修改系统。\n\n文件说明\n--------\nCH340_check.bat            双击运行检查（只需点这个）\ncheck_ch340.ps1            检查脚本，不要单独打开\nDownload_CH340_Driver.url  双击打开驱动下载页\n说明书_中文.txt            本文件\nManual_English.txt         英文说明书\n\n使用方法\n--------\n1. 机器通电，插好 USB 线。\n2. 把本文件夹解压到任意位置（例如桌面）。\n3. 双击 CH340_check.bat。\n4. 查看窗口最后的\"结论\"。\n5. 需要别人帮你排查时，把同目录生成的 CH340_report.txt 发给对方。\n\n驱动下载与安装\n--------------\n沁恒官方驱动 CH341SER.EXE（支持 CH340）：\nhttps://www.wch.cn/downloads/CH341SER_EXE.html\n\n安装顺序：拔掉机器 USB -> 运行 CH341SER.EXE -> 点击安装\n-> 插回机器 -> 重新运行本检查。\n\n常见结论\n--------\n驱动正常，端口是 USB-SERIAL CH340 (COMx)\n  -> 在软件里选这个 COM 口即可。\n芯片已识别但驱动没装\n  -> 按上面链接装驱动后重新检查。\n没查到机器\n  -> 先查机器电源和 USB 数据线（不能是纯充电线），\n     换一个 USB 口再试。\n" },
+    { name:"Manual_English.txt", bom:false, text:"CH340 Driver and Port Check - User Manual\nGeneric edition · Windows\n=========================================\n\nWhat this does\n--------------\nChecks whether Windows can see the machine's CH340 USB-serial chip,\nwhether the CH340 driver is installed, and which COM port to select\nin LightBurn / LaserGRBL. Read-only; it changes nothing.\n\nFiles in this folder\n--------------------\nCH340_check.bat            Double-click to run the check (only this one)\ncheck_ch340.ps1            Check script; do not open separately\nDownload_CH340_Driver.url  Double-click to open the driver download page\nManual_English.txt         This file\n说明书_中文.txt            Chinese manual\n\nHow to run\n----------\n1. Power ON the machine and plug in the USB cable.\n2. Unzip this folder anywhere (e.g. your Desktop).\n3. Double-click CH340_check.bat.\n4. Read the \"Result\" section at the end.\n5. Send CH340_report.txt (same folder) back to Generic edition · Windows.\n\nDriver download and installation\n--------------------------------\nOfficial WCH driver CH341SER.EXE (supports CH340):\nhttps://www.wch.cn/downloads/CH341SER_EXE.html\n\nInstall order: unplug machine -> run CH341SER.EXE -> click Install\n-> plug machine back in -> run this check again.\n\nCommon results\n--------------\n\"OK: driver working, port is USB-SERIAL CH340 (COMx)\"\n  -> Select this COM port in your software.\n\"Chip detected but driver not installed\"\n  -> Install the driver from the link above, then check again.\n\"Machine not detected\"\n  -> Check machine power and the USB data cable first\n     (not a charge-only cable); try another USB port.\n" },
+    { name:"Download_CH340_Driver.url", bom:false, text:"[InternetShortcut]\nURL=https://www.wch.cn/downloads/CH341SER_EXE.html\n" }
+  ];
+  function chFileBytes(f){
+    var bytes = new TextEncoder().encode(f.text.replace(/\r?\n/g, "\r\n"));
+    if (!f.bom) return bytes;
+    var out = new Uint8Array(bytes.length + 3);
+    out[0] = 239; out[1] = 187; out[2] = 191; out.set(bytes, 3);
+    return out;
+  }
+  var chCrcTable = null;
+  function chCrc32(bytes){
+    if (!chCrcTable){
+      chCrcTable = [];
+      for (var n = 0; n < 256; n++){
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        chCrcTable[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = chCrcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function chBuildZip(files){
+    var now = new Date();
+    var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((Math.floor(now.getSeconds() / 2)) & 31);
+    var dosDate = (((Math.max(now.getFullYear(), 1980) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+    var chunks = [], central = [], offset = 0;
+    files.forEach(function(f){
+      var nameBytes = new TextEncoder().encode(f.name);
+      var data = chFileBytes(f);
+      var crc = chCrc32(data);
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true);
+      local.setUint16(8, 0, true);
+      local.setUint16(10, dosTime, true);
+      local.setUint16(12, dosDate, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, data.length, true);
+      local.setUint32(22, data.length, true);
+      local.setUint16(26, nameBytes.length, true);
+      local.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+      var cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint16(8, 0x0800, true);
+      cen.setUint16(10, 0, true);
+      cen.setUint16(12, dosTime, true);
+      cen.setUint16(14, dosDate, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, data.length, true);
+      cen.setUint32(24, data.length, true);
+      cen.setUint16(28, nameBytes.length, true);
+      cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), nameBytes);
+      offset += 30 + nameBytes.length + data.length;
+    });
+    var centralSize = central.reduce(function(sum, c){ return sum + c.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]), { type:"application/zip" });
+  }
+  function chDownload(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast(tf("chDownloaded", { name:name }));
+  }
+  $("ch-download-zip").addEventListener("click", function(){
+    chDownload(chBuildZip(CH_FILES), "CH340_check.zip");
+  });
+  document.querySelectorAll("[data-ch-file]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = CH_FILES[Number(btn.getAttribute("data-ch-file"))];
+      if (!f) return;
+      chDownload(new Blob([chFileBytes(f)], { type:"application/octet-stream" }), f.name);
     });
   });
 
